@@ -6,9 +6,7 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 2. CDS sequences were filtered for single isoform mRNAs for ease of processing.
 3. Of these single isoform mRNAs, those with introns of desired size (e.g. 500-1100bps) were selected to increase the chance that the markers would have sufficient characters but still be easily amplified by PCR
 
-* Extract intron sizes between each CDS for each mrna - [1a.SelectCitrusSeqs](https://github.com/joycechery/Sapindaceae/blob/master/1a.SelectCitrusSeqs) + 
-[1b.get_intron_size.pl]
-(https://github.com/joycechery/Sapindaceae/blob/master/1b.get_intron_size.pl)
+* Extract intron sizes between each CDS for each mrna - [1a.SelectCitrusSeqs](https://github.com/joycechery/Sapindaceae/blob/master/1a.SelectCitrusSeqs) + [1b.get_intron_size.pl](https://github.com/joycechery/Sapindaceae/blob/master/1b.get_intron_size.pl)
 
 * Select the sequences - [SelectSeq.pl](https://github.com/josephhughes/Sequence-manipulation/blob/master/SelectSeq.pl)
 
