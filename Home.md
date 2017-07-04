@@ -6,4 +6,5 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 2. CDS sequences were filtered for single isoform mRNAs for ease of processing
 
 * Extract intron sizes between each CDS for each mrna - [1a.SelectCitrusSeqs](https://github.com/joycechery/Sapindaceae/blob/master/1a.SelectCitrusSeqs)
-* Select the sequences - [selectseq.pl](https://github.com/josephhughes/Sequence-  manipulation/blob/master/SelectSeq.pl))
+* Select the sequences - [selectseq.pl]
+(https://github.com/josephhughes/Sequence-  manipulation/blob/master/SelectSeq.pl))
