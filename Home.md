@@ -7,4 +7,4 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 * Extract intron sizes between each CDS for each mrna - [1a.SelectCitrusSeqs](https://github.com/joycechery/Sapindaceae/blob/master/1a.SelectCitrusSeqs)
 * Select the sequences - [selectseq.pl]
-(https://github.com/josephhughes/Sequence-manipulation/blob/master/SelectSeq.pl))
+(https://github.com/josephhughes/Sequence-manipulation/blob/master/SelectSeq.pl)
