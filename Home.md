@@ -27,3 +27,17 @@ f. Each column was searched for introns between 500-1100bps in length
 --`selectseq.pl`
 `perl selectseq.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
+## 2. Transcriptome Read Processing 
+* a. The phylogenetically closest transcriptome to the Paullinieae, Dimocarpus lognan, paired end reads were downloaded from [http://www.ncbi.nlm.nih.gov/](http://www.ncbi.nlm.nih.gov/) using the NCBI SRA Toolkit v.2.4.5-2.
+
+* b. Read names were fixed to run scrubreads.pl in the next step.
+` sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_1.fastq | sed '/^@A807H/ s/ length=90/\/1/g' | sed '/^+SRR412534/ s/.*/\+/' > JCSR_R1.fq`
+`sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_2.fastq | sed '/^@A807H/ s/ length=90/\/2/g' | sed '/^+SRR412534/ s/.*/\+/' > JCSR_R2.fq`
+ 
+* c. All reads were cleaned to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. The E.coli genome is used here as a negative filter.
+`scrubreads.pl`
+
+
+
+
+
