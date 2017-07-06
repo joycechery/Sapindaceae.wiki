@@ -6,7 +6,9 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 * b. mrna names were selected from the genome annotation file 
 `grep 'mRNA' Csinensis_v1.0_gene.gff3  |  awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}' | sed 's/Parent=//'|  sed 's/m.g/m/'  > mrnaNames`
 * b. Intron sizes were extracted by use of the genome annotation file 
+
 `perl get_intron_size.pl Csinensis_v1.0_gene.gff3 > intronsize`
+
 `get_intron_size.pl`
 * c. mrna names were associated with the intron sizes
  `paste mrnaNames intronsize > mrnaIntronSize`
