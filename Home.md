@@ -11,7 +11,12 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 * d. Select single isoform genes from the the mrnaIntronSize file
 `sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
 `grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
-
+* e. The number of columns (i.e. each represent an intron size) were counted
+`awk '{print NF}' singlemRNAintrons | sort -nu | tail -n 1`
+##sort for mrna with introns of 500-1100 base pairs according to intron file for each column 
+awk '$4>500&&$4<1000' singlemRNAintrons >> singlemRNAintrons_small  
+awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small  
+##Do this for as many columns as necessary
 
 e. 
 
