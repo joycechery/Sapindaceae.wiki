@@ -4,6 +4,7 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 * a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
 * b. mrna names were selected from the genome annotation file 
+
 `grep 'mRNA' Csinensis_v1.0_gene.gff3  |  awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}' | sed 's/Parent=//'|  sed 's/m.g/m/'  > mrnaNames`
 * b. Intron sizes were extracted by use of the genome annotation file 
 
@@ -14,6 +15,7 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
  `paste mrnaNames intronsize > mrnaIntronSize`
 * d. Select single isoform genes from the the mrnaIntronSize file
 `sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
+
 `grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
 * e. The number of columns (i.e. each represent an intron size) were counted
 `awk '{print NF}' singlemRNAintrons | sort -nu | tail -n 1`
