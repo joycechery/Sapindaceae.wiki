@@ -4,8 +4,10 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 * a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
 * b. mrna names were selected from the genome annotation file 
-`grep 'mRNA' Csinensis_v1.0_gene.gff3 | awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}'| sed 's/Parent=//' | sed 's/m.g/m/' > mrnaNames`
-* b. Intron sizes were extracted by use of the genome annotation file -- `get_intron_size.pl`
+`grep 'mRNA' Csinensis_v1.0_gene.gff3  |  awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}' | sed 's/Parent=//'|  sed 's/m.g/m/'  > mrnaNames`
+* b. Intron sizes were extracted by use of the genome annotation file 
+`perl get_intron_size.pl Csinensis_v1.0_gene.gff3 > intronsize`
+`get_intron_size.pl`
 * c. mrna names were associated with the intron sizes
  `paste mrnaNames intronsize > mrnaIntronSize`
 * d. Select single isoform genes from the the mrnaIntronSize file
@@ -24,7 +26,7 @@ f. Each column was searched for introns between 500-1100bps in length
 `awk '{FS ="|"}{print $1}' Csinensis_v1.0_cds_seqs.fa > Csinensis_v1.0_cds_orangeNames.fa`
 
 * j. Sequences from the list of single isoforms with introns between 500-1100bps were selected.
---`selectseq.pl`
+`selectseq.pl`
 `perl selectseq.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
 ## 2. Transcriptome Read Processing 
@@ -36,6 +38,14 @@ f. Each column was searched for introns between 500-1100bps in length
  
 * c. All reads were cleaned to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. The E.coli genome is used here as a negative filter.
 `scrubreads.pl`
+`cleanreads.sh`
+
+## 3. Align transcriptome Reads to Genome
+
+This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
+SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
+SNPs are called again to generate a set of final consensus sequences- these serve as psuedo-reference from which primers were aligned.
+* --`AlignFix.pl`
 
 
 
