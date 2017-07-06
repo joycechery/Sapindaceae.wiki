@@ -1,8 +1,16 @@
 This document outlines the bioinformatic steps used to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads. When appropriate, the perl scripts and associated files are included in the corresponding numbered directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given.
 
-## Genome Data Preparation
+1. Genome Data Preparation
 
-1. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
+a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
+b. Extract mrna names from gff3 file 
+`grep 'mRNA' Csinensis_v1.0_gene.gff3 | awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}'| sed 's/Parent=//' | sed 's/m.g/m/' > mrnaNames`
+b. Intron sizes were extracted by use of the genome annotation file -- get_intron_size.pl
+c. Sequences with introns of 500-1100 bps were selected -- select_mrna
+
+
+Select sequences that contain at least one intron of 500-1100 bps -- 
+
 2. CDS sequences were filtered for single isoform mRNAs for ease of processing.
 3. Of these single isoform mRNAs, those with introns of desired size (e.g. 500-1100bps) were selected to increase the chance that the markers would have sufficient characters but still be easily amplified by PCR.
 
@@ -15,5 +23,13 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 5.Clean reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013).
 
-* [2a. ProcessTranscriptome Read Names for scrubReads](https://github.com/joycechery/Sapindaceae/blob/master/2a.%20ProcessTranscriptome%20Read%20Names%20for%202-scrubReads)
+* [2a. ProcessTranscriptome Read Names for (scrubReads]https://github.com/joycechery/Sapindaceae/blob/master/2a.%20ProcessTranscriptome%20Read%20Names%20for%20scrubReads)
 * [scrubreads.pl](https://github.com/joycechery/Sapindaceae/blob/master/2a.%20ProcessTranscriptome%20Read%20Names%20for%202-scrubReads)
+## Align transcriptome to Genome
+
+6. Align cleaned transcriptome reads to selected genome mRNAs using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. 
+7. Call SNPs using SAMtools v0.1.19 (Li et al., 2009) and generate new consensus based on SNPs called (Sass et al., 2016). 
+8. Align transcriptome reads to the new consensus sequences created from the first alignment using NovoAlign –t 90.
+9. Call SNPs again and generate a final consensus sequence to serve as a pseudo- reference from which primers to be designed. 
+[AlignFix.pl](https://github.com/joycechery/Sapindaceae/blob/master/3.AlignFix))
+***
