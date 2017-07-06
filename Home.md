@@ -12,46 +12,67 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 `get_intron_size.pl`
 * c. mrna names were associated with the intron sizes
+
  `paste mrnaNames intronsize > mrnaIntronSize`
+
 * d. Select single isoform genes from the the mrnaIntronSize file
+
 `sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
 
 `grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
+
 * e. The number of columns (i.e. each represent an intron size) were counted
+
 `awk '{print NF}' singlemRNAintrons | sort -nu | tail -n 1`
+
 f. Each column was searched for introns between 500-1100bps in length
+
 `awk '$4>500&&$4<1000' singlemRNAintrons >> singlemRNAintrons_small`  
+
 `awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small` 
+
 * g. Sorted through the list of mrnas with introns of 500-1100bps to generate a list of sequences to align transcriptome reads to in the next steps.
-'sort singlemRNAintrons_small | uniq | awk '{print $1}' > singlemRNAintrons_small_uniq`
+
+`sort singlemRNAintrons_small | uniq | awk '{print $1}' > singlemRNAintrons_small_uniq`
+
 * h. The genome CDS fasta file was converted from interleaved to sequential
+
 `perl -MBio::SeqIO -e 'my $seqin = Bio::SeqIO->new(-fh => \*STDIN, -format => 'fasta'); while (my $seq = $seqin->next_seq) { print ">",$seq->id,"\n",$seq->seq,"\n"; }' < Csinensis_v1.0_cds.fa > Csinensis_v1.0_cds_seqs.fa`
+
 * i. The mrna names were altered for ease of downstream processing
 
 `awk '{FS ="|"}{print $1}' Csinensis_v1.0_cds_seqs.fa > Csinensis_v1.0_cds_orangeNames.fa`
 
 * j. Sequences from the list of single isoforms with introns between 500-1100bps were selected.
+
 `selectseq.pl`
+
 `perl selectseq.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
 ## 2. Transcriptome Read Processing 
 * a. The phylogenetically closest transcriptome to the Paullinieae, Dimocarpus lognan, paired end reads were downloaded from [http://www.ncbi.nlm.nih.gov/](http://www.ncbi.nlm.nih.gov/) using the NCBI SRA Toolkit v.2.4.5-2.
 
-* b. Read names were fixed to run scrubreads.pl in the next step.
+* b. Read names were fixed to run scrubreads.pl in the next step
+
 ` sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_1.fastq | sed '/^@A807H/ s/ length=90/\/1/g' | sed '/^+SRR412534/ s/.*/\+/' > JCSR_R1.fq`
 
 `sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_2.fastq | sed '/^@A807H/ s/ length=90/\/2/g' | sed '/^+SRR412534/ s/.*/\+/' > JCSR_R2.fq`
  
 * c. All reads were cleaned to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. The E.coli genome is used here as a negative filter.
-`scrubreads.pl`
+
 `cleanreads.sh`
+
+`scrubreads.pl`
+
+
 
 ## 3. Align transcriptome Reads to Genome
 
 This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
 SNPs are called again to generate a set of final consensus sequences- these serve as psuedo-reference from which primers were aligned.
-* --`AlignFix.pl`
+
+ --`AlignFix.pl`
 
 
 
