@@ -4,17 +4,21 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 * a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
 * b. mrna names were selected from the genome annotation file 
--- `grep 'mRNA' Csinensis_v1.0_gene.gff3 | awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}'| sed 's/Parent=//' | sed 's/m.g/m/' > mrnaNames`
+`grep 'mRNA' Csinensis_v1.0_gene.gff3 | awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}'| sed 's/Parent=//' | sed 's/m.g/m/' > mrnaNames`
 * b. Intron sizes were extracted by use of the genome annotation file -- `get_intron_size.pl`
 * c. mrna names were associated with the intron sizes
--- `paste mrnaNames intronsize > mrnaIntronSize`
+ `paste mrnaNames intronsize > mrnaIntronSize`
 * d. Select single isoform genes from the the mrnaIntronSize file
---`sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
---`grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
+`sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
+`grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
 * e. The number of columns (i.e. each represent an intron size) were counted
---`awk '{print NF}' singlemRNAintrons | sort -nu | tail -n 1`
-f. Each column was searched for introns between 500-1100bps in length 
---`awk '$4>500&&$4<1000' singlemRNAintrons >> singlemRNAintrons_small`  
---`awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small` ...
+`awk '{print NF}' singlemRNAintrons | sort -nu | tail -n 1`
+f. Each column was searched for introns between 500-1100bps in length
+`awk '$4>500&&$4<1000' singlemRNAintrons >> singlemRNAintrons_small`  
+`awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small` 
+* g. Sorted through the list of mrnas with introns of 500-1100bps to generate a list of sequences to align transcriptome reads to in next steps.
+'sort singlemRNAintrons_small | uniq | awk '{print $1}' > singlemRNAintrons_small_uniq`
+
+
 
 
