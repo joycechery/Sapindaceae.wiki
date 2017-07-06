@@ -19,7 +19,7 @@ f. Each column was searched for introns between 500-1100bps in length
 * g. Sorted through the list of mrnas with introns of 500-1100bps to generate a list of sequences to align transcriptome reads to in the next steps.
 'sort singlemRNAintrons_small | uniq | awk '{print $1}' > singlemRNAintrons_small_uniq`
 * h. The genome CDS fasta file was converted from interleaved to sequential
-'perl -MBio::SeqIO -e 'my $seqin = Bio::SeqIO->new(-fh => \*STDIN, -format => 'fasta'); while (my $seq = $seqin->next_seq) { print ">",$seq->id,"\n",$seq->seq,"\n"; }' < Csinensis_v1.0_cds.fa > Csinensis_v1.0_cds_seqs.fa1`
+`perl -MBio::SeqIO -e 'my $seqin = Bio::SeqIO->new(-fh => \*STDIN, -format => 'fasta'); while (my $seq = $seqin->next_seq) { print ">",$seq->id,"\n",$seq->seq,"\n"; }' < Csinensis_v1.0_cds.fa > Csinensis_v1.0_cds_seqs.fa1`
 * i. The mrna names were altered for ease of downstream processing
 `awk '{FS ="|"}{print $1}' Csinensis_v1.0_cds_seqs.fa > Csinensis_v1.0_cds_orangeNames.fa`
 
