@@ -3,11 +3,17 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 1. Genome Data Preparation
 
 a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
-b. Extract mrna names from gff3 file 
+b. mrna names were selected from the genome annotation file --
 `grep 'mRNA' Csinensis_v1.0_gene.gff3 | awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}'| sed 's/Parent=//' | sed 's/m.g/m/' > mrnaNames`
-b. Intron sizes were extracted by use of the genome annotation file -- get_intron_size.pl
-c. Sequences with introns of 500-1100 bps were selected -- select_mrna
+b. Intron sizes were extracted by use of the genome annotation file -- `get_intron_size.pl`
+c. mrna names were associated with the intron sizes
+`paste mrnaNames intronsize > mrnaIntronSize`
+d. Select single isoform genes from the the mrnaIntronSize file
+`sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
+`grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
 
+
+e. 
 
 Select sequences that contain at least one intron of 500-1100 bps -- 
 
