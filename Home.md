@@ -2,7 +2,7 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 ## Genome Data Preparation
 
-1. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org )
+1. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
 2. CDS sequences were filtered for single isoform mRNAs for ease of processing.
 3. Of these single isoform mRNAs, those with introns of desired size (e.g. 500-1100bps) were selected to increase the chance that the markers would have sufficient characters but still be easily amplified by PCR.
 
@@ -15,5 +15,5 @@ This document outlines the bioinformatic steps used to isolate single copy nucle
 
 5.Clean reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013).
 
-* [2a. ProcessTranscriptome Read Names for 2-scrubReads](https://github.com/joycechery/Sapindaceae/blob/master/2a.%20ProcessTranscriptome%20Read%20Names%20for%202-scrubReads)
+* [2a. ProcessTranscriptome Read Names for scrubReads](https://github.com/joycechery/Sapindaceae/blob/master/2a.%20ProcessTranscriptome%20Read%20Names%20for%202-scrubReads)
 * [scrubreads.pl](https://github.com/joycechery/Sapindaceae/blob/master/2a.%20ProcessTranscriptome%20Read%20Names%20for%202-scrubReads)
