@@ -1,4 +1,6 @@
-This document outlines the bioinformatic steps used to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads. When appropriate, the perl scripts and associated files are included in the corresponding numbered directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given.
+This document outlines the bioinformatic steps to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017). Shorter codes are all provided in the text below and longer code and scripts are given and can be found in the Sapindaceae directory. 
+
+When appropriate, the perl scripts and associated files are included in the corresponding numbered directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given.
 
 1. Genome Data Preparation
 
@@ -82,27 +84,30 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 - `BlasToRemove_nonnuclear`
 
 * b. Remove genes with less than 20x average gene coverage.
-* i. A list of consensus sequence names was created 
+* i. A list of consensus sequence names was created:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
-* ii. A coverage per position file from the .bam file produced by Alignfix was made. 
+* ii. A coverage per position file from the .bam file produced by Alignfix was created:
 
 `genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
-* iii. A coverage per position file for filtered consensus sequences was made.
+* iii. A coverage per position file for filtered consensus sequences was created:
 
 `grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
-* iv. Calculated average gene coverage.
+* iv. An average gene coverage file was created:
 
 -`AverageGeneCoverage.pl`
 
-* v. Selected Genes with More Than 20x coverage.
+* v.  Genes with more than 20x average gene coverage were selected:
 
 `awk '$2>20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
 
 `awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes`
 
 `perl selectseq.pl -in PlastidGenesRemoved.fa -out PlastidGenesRemoved_20Xcov.fa  -idfile 20Xgenes`
+
+* c. Remove sequences with hits to RepeatMasker database. Settings were all set to default except Search engine: rmblast:
+[http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker)
 
