@@ -98,7 +98,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 -`AverageGeneCoverage.pl`
 
-* v.  Genes with more than 20x average gene coverage were selected:
+** v.  Genes with more than 20x average gene coverage were selected:
 
 `awk '$2>20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
 
