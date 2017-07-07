@@ -64,7 +64,7 @@ f. Each column was searched for introns between 500-1100bps in length
 
 `- scrubreads.pl`
 
-**## 3. Align transcriptome Reads to Genome**
+## **3. Align transcriptome Reads to Genome**
 
 This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
