@@ -1,6 +1,6 @@
 This document outlines the bioinformatic steps to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017). When appropriate, the perl scripts are included in the corresponding directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given. 
 
-1. Genome Data Preparation
+## **1. Genome Data Preparation**
 
 * a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 22, 2015.
 * b. mrna names were selected from the genome annotation file 
@@ -49,7 +49,7 @@ f. Each column was searched for introns between 500-1100bps in length
 
 `perl selectseq.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
-## 2. Transcriptome Read Processing 
+## **2. Transcriptome Read Processing** 
 * a. The phylogenetically closest transcriptome to the Paullinieae, Dimocarpus lognan, paired end reads were downloaded from [http://www.ncbi.nlm.nih.gov/](http://www.ncbi.nlm.nih.gov/) using the NCBI SRA Toolkit v.2.4.5-2.
 
 * b. Read names were fixed to run scrubreads.pl in the next step
@@ -64,7 +64,7 @@ f. Each column was searched for introns between 500-1100bps in length
 
 `- scrubreads.pl`
 
-## 3. Align transcriptome Reads to Genome
+**## 3. Align transcriptome Reads to Genome**
 
 This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
