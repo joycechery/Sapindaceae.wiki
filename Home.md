@@ -1,6 +1,4 @@
-This document outlines the bioinformatic steps to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017). Shorter codes are all provided in the text below and longer code and scripts are given and can be found in the Sapindaceae directory. 
-
-When appropriate, the perl scripts and associated files are included in the corresponding numbered directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given.
+This document outlines the bioinformatic steps to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017). When appropriate, the perl scripts are included in the corresponding directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given. 
 
 1. Genome Data Preparation
 
