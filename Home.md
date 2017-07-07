@@ -70,19 +70,19 @@ This script was used to align clean transctiptome reads to the selected Citrus s
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
 SNPs are called again to generate a set of final consensus sequences- these serve as puesdo-reference from which primers were aligned.
 
--`AlignFix.sh`
+--`AlignFix.sh`
 
--`AlignFix.pl`
+--`AlignFix.pl`
 
 ## 4. Filter Consensus Sequences
 * a. Retained Sequences that only BLAST to Self.
 
-- `BlastToRemove_Paralogs`
+-- `BlastToRemove_Paralogs`
 
-- `BlasToRemove_nonnuclear`
+-- `BlasToRemove_nonnuclear`
 
 * b. Remove genes with less than 20x average gene coverage.
-* i. A list of consensus sequence names was created:
+i. A list of consensus sequence names was created:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
