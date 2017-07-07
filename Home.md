@@ -60,9 +60,9 @@ f. Each column was searched for introns between 500-1100bps in length
  
 * c. All reads were cleaned to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. The E.coli genome is used here as a negative filter.
 
-`-- scrubreads.sh`
+`- scrubreads.sh`
 
-`-- scrubreads.pl`
+`- scrubreads.pl`
 
 ## 3. Align transcriptome Reads to Genome
 
@@ -70,30 +70,39 @@ This script was used to align clean transctiptome reads to the selected Citrus s
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
 SNPs are called again to generate a set of final consensus sequences- these serve as psuedo-reference from which primers were aligned.
 
---`AlignFix.sh`
+-`AlignFix.sh`
 
---`AlignFix.pl`
+-`AlignFix.pl`
 
 ## 4. Filter Consensus Sequences
 * a. Retained Sequences that only BLAST to Self.
 
--- `BlastToRemove_Paralogs`
+- `BlastToRemove_Paralogs`
 
--- `BlasToRemove_nonnuclear`
+- `BlasToRemove_nonnuclear`
 
 * b. Remove genes with less than 20x average gene coverage.
 * i. A list of consensus sequence names was created 
+
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
+
 * ii. A coverage per position file from the .bam file produced by Alignfix was made. 
+
 `genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
+
 * iii. A coverage per position file for filtered consensus sequences was made.
+
 `grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
-*iv. Calculated average gene coverage.
---`AverageGeneCoverage.pl`
+* iv. Calculated average gene coverage.
 
-*v. Selected Genes with More Than 20x coverage.
+-`AverageGeneCoverage.pl`
+
+* v. Selected Genes with More Than 20x coverage.
+
 `awk '$2>20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
+
 `awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes`
+
 `perl selectseq.pl -in PlastidGenesRemoved.fa -out PlastidGenesRemoved_20Xcov.fa  -idfile 20Xgenes`
 
