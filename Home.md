@@ -2,7 +2,7 @@ This document outlines the bioinformatic steps to isolate single copy nuclear in
 
 1. Genome Data Preparation
 
-* a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 2014
+* a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 22, 2015.
 * b. mrna names were selected from the genome annotation file 
 
 `grep 'mRNA' Csinensis_v1.0_gene.gff3  |  awk '{print $9}' | awk 'BEGIN{FS= ";"}{print $4}' | sed 's/Parent=//'|  sed 's/m.g/m/'  > mrnaNames`
