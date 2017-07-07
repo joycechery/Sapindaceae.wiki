@@ -82,6 +82,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 -- `BlasToRemove_nonnuclear`
 
 * b. Remove genes with less than 20x average gene coverage.
+
 i. A list of consensus sequence names was created:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
