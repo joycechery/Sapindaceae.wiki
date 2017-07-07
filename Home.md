@@ -74,7 +74,9 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 --`AlignFix.pl`
 
+## 4. Filter Consensus Sequences
+* a. Retained Sequences that only blast to Self.
+-- `BlastToRemove_Paralogs`
 
-
-
+-- `BlasToRemove_nonnuclear`
 
