@@ -75,7 +75,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 --`AlignFix.pl`
 
 ## 4. Filter Consensus Sequences
-### a. Retained Sequences that only BLAST to Self.
+### a. Retain seqs after BLAST to remove paralogs and non nuclear genes
 
 -- `BlastToRemove_Paralogs`
 
@@ -87,19 +87,19 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
-      ii. A coverage per position file from the .bam file produced by Alignfix was created:
+* ii. A coverage per position file from the .bam file produced by Alignfix was created:
 
 `genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
-     iii. A coverage per position file for filtered consensus sequences was created:
+*iii. A coverage per position file for filtered consensus sequences was created:
 
 `grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
-      iv. An average gene coverage file was created:
+* iv. An average gene coverage file was created:
 
 -`AverageGeneCoverage.pl`
 
-      v.  Genes with more than 20x average gene coverage were selected:
+* v.  Genes with more than 20x average gene coverage were selected:
 
 `awk '$2>20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
 
@@ -107,6 +107,6 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 `perl selectseq.pl -in PlastidGenesRemoved.fa -out PlastidGenesRemoved_20Xcov.fa  -idfile 20Xgenes`
 
-* c. Remove sequences with hits to RepeatMasker database. Settings were all set to default except Search engine: rmblast:
+* ###c. Remove sequences with hits to RepeatMasker database. Settings were all set to default except Search engine: rmblast:
 [http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker)
 
