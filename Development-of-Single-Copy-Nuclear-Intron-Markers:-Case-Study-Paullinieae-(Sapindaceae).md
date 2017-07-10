@@ -19,7 +19,7 @@ This document outlines the bioinformatic steps to isolate single copy nuclear in
 
 * e. Select single isoform genes from the the mrnaIntronSize file
 
-`sort mrnaNames | uniq -c | sort | awk '<2' | awk '{print }' > singlemrnaNames`
+`sort mrnaNames | uniq -c | sort | awk '$1<2' | awk '{print $2}' > singlemrnaNames`
 
 `grep -f singlemrnaNames  mrnaIntronSize > singlemRNAintrons`
 
@@ -27,7 +27,7 @@ This document outlines the bioinformatic steps to isolate single copy nuclear in
 
 `awk '{print NF}' singlemRNAintrons | sort -nu | tail -n 1`
 
-* g. Each column was searched for introns between 500-1100bps in length
+* g. Each column was searched for introns between 500-1100bps in length. 
 
 `awk '$4>500&&$4<1000' singlemRNAintrons >> singlemRNAintrons_small`  
 
@@ -50,9 +50,10 @@ This document outlines the bioinformatic steps to isolate single copy nuclear in
 --`selectseq.pl`
 
 `perl selectseq.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
+`mv InSelectedCitrusSeqs.fa SelectedCitrusSeqs.fa`
 
 ## **2. Transcriptome Read Processing** 
-* a. The phylogenetically closest transcriptome to the Paullinieae, Dimocarpus lognan, paired end reads were downloaded from [http://www.ncbi.nlm.nih.gov/](http://www.ncbi.nlm.nih.gov/) using the NCBI SRA Toolkit v.2.4.5-2.
+* a. The phylogenetically closest transcriptome to the Paullinieae, Dimocarpus lognan, paired end reads were downloaded from [http://www.ncbi.nlm.nih.gov/](http://www.ncbi.nlm.nih.gov/) and split using the NCBI SRA Toolkit v.2.4.5-2.
 
 * b. Read names were fixed to run scrubreads.pl in the next step
 
@@ -64,7 +65,7 @@ This document outlines the bioinformatic steps to isolate single copy nuclear in
 
 --`scrubreads.sh`
 
---`scrubreads.pl`
+--`2-scrubReads.pl` https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl
 
 ## **3. Align transcriptome Reads to Genome**
 
@@ -74,7 +75,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 --`AlignFix.sh`
 
---`AlignFix.pl`
+--`AlignFix.pl` 
 
 ## 4. Filter Consensus Sequences
 * a. Retain seqs after BLAST to remove paralogs and non nuclear genes
