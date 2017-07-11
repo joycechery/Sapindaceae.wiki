@@ -47,9 +47,9 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 * k. Sequences from the list of single isoforms with introns between 500-1100bps were selected.
 
---`selectseq.pl`
+--`selectSeqs.pl` http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html
 
-`perl selectseq.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
+`perl selectSeqs.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 `mv InSelectedCitrusSeqs.fa SelectedCitrusSeqs.fa`
 
 ## **2. Transcriptome Read Processing** 
@@ -71,7 +71,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
-SNPs are called again to generate a set of final consensus sequences- these serve as puesdo-reference from which primers were desigend.
+SNPs are called again to generate a set of final consensus sequences- these serve as puesdo-reference from which primers were designed.
 
 --`AlignFix.sh`
 
@@ -108,7 +108,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 `awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes`
 
-`perl selectseq.pl -in PlastidGenesRemoved.fa -out PlastidGenesRemoved_20Xcov.fa  -idfile 20Xgenes`
+`perl selectSeqs.pl -in PlastidGenesRemoved.fa -out PlastidGenesRemoved_20Xcov.fa  -idfile 20Xgenes`
 
 * c. Remove sequences with hits to RepeatMasker database. Settings were all set to default except Search engine: rmblast:
 [http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker)
