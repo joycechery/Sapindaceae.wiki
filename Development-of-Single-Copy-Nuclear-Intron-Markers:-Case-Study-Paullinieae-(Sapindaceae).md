@@ -113,3 +113,15 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 * c. Remove sequences with hits to RepeatMasker database. Settings were all set to default except Search engine: rmblast:
 [http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker)
 
+
+## Primer Design
+* a.	To verify that primer design regions were conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads were mapped to the remaining consensus sequences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consisted of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s were excluded by use of the 'Excluded Region' option.
+
+## Primer Testing
+* a. DNA was extracted from silica material using CTAB (Doyle and Doyle, 1987).
+* b. PCR temperature gradients (62-43°C) with a representative species were conducted to determine the optimal annealing temperature for each primer pair. PCR conditions: Phire hot start II DNA polymerase (Thermo Fisher Scientific, Pittsburgh, Pennsylvania); 5 minute initial denaturing step at 98°C, loci specific cycles of 5 seconds at 98°C, 5 seconds at loci-specific annealing temperature, and 20 seconds at 72°C and a final 1 minute 72 extension.
+* c. Optimal PCR conditions were applied to all samples for each primer pair.
+* d. PCR products that only yield a single band across all samples was sequenced on an Applied Biosystems 3730x DNA analyzer. 
+* e. Reads were assembled and edited in Geneious v8.0.4 and aligned using MAFFT v7.271.
+* f. Pairwise identity was calculated in Geneious v8.0.4 and parsimony informative sites were calculated in PAUP* 4.0b10. 
+
