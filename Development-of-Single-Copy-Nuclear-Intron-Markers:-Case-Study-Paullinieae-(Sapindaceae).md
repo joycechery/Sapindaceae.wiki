@@ -1,4 +1,4 @@
-This document outlines the bioinformatic steps to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017). When appropriate, the perl scripts are included in the corresponding directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given. 
+This document outlines the bioinformatic pipeline to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017) followed by the primer design and primer testing protocol. When appropriate, the perl scripts are included in the corresponding directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given. 
 
 ## **1. Genome Data Preparation**
 
@@ -114,10 +114,10 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 [http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker)
 
 
-## Primer Design
+## 5. Primer Design
 * a.	To verify that primer design regions were conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads were mapped to the remaining consensus sequences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consisted of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s were excluded by use of the 'Excluded Region' option.
 
-## Primer Testing
+## 6. Primer Testing
 * a. DNA was extracted from silica material using CTAB (Doyle and Doyle, 1987).
 * b. PCR temperature gradients (62-43°C) with a representative species were conducted to determine the optimal annealing temperature for each primer pair. PCR conditions: Phire hot start II DNA polymerase (Thermo Fisher Scientific, Pittsburgh, Pennsylvania); 5 minute initial denaturing step at 98°C, loci specific cycles of 5 seconds at 98°C, 5 seconds at loci-specific annealing temperature, and 20 seconds at 72°C and a final 1 minute 72 extension.
 * c. Optimal PCR conditions were applied to all samples for each primer pair.
