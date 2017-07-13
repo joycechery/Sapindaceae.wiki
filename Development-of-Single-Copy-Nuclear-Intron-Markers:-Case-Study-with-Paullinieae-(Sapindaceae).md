@@ -70,7 +70,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 ## **3. Align transcriptome Reads to Genome**
 
 This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
-SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90.
+SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment. 
 SNPs are called again to generate a set of final consensus sequences- these serve as puesdo-reference from which primers were designed.
 
 --`AlignFix.sh`
@@ -125,3 +125,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 * e. Reads were assembled and edited in Geneious v8.0.4 and aligned using MAFFT v7.271.
 * f. Pairwise identity was calculated in Geneious v8.0.4 and parsimony informative sites were calculated in PAUP* 4.0b10. 
 
+##7. Phylogenetic Analysis
+* a. A concatenated alignment of all loci was used to generate phylogenetic hypotheses under maximum likelihood GTR sequence evolution model in RAxML-HPC on XSEDE 8.2.8 (https://www.phylo.org/portal2/home.action). Support was evaluated with 100 bootstrap replicates.
+* b. An ASTRAL- II analysis was run using statistically binned gene trees generated in RAxML using the GTRGAMMA model and 1000 bootstraps.
+ --`ASTRAL-II`
