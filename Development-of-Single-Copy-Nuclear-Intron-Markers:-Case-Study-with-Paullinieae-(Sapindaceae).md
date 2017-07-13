@@ -33,7 +33,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 `awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small` 
 
-* h. Sorted through the list of mrnas with introns of 500-1100bps to generate a list of sequences to align transcriptome reads to in the next steps.
+* h. Sorted through the list of mrnas with introns of 500-1100bps to generate a list of sequence names to align transcriptome reads to in the next steps.
 
 `sort singlemRNAintrons_small | uniq | awk '{print $1}' > singlemRNAintrons_small_uniq`
 
@@ -127,9 +127,10 @@ grep '>' LocalBlastRemoveNCBIRemove20XCovOldRM.fa | sed 's/>/g/' >  LocalBlastRe
 
 
 ### 5. Primer Design
-* a.	To verify that primer design regions were conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads were mapped to the remaining consensus sequences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. By use of the singlemRNAintrons_small_uniq file, Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consisted of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s were excluded by use of the 'Excluded Region' option.
+* a.	To verify that primer design regions were conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads were mapped to the remaining consensus sequences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consisted of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s were excluded by use of the 'Excluded Region' option.
 
-* a. Make a gff3 file of the file consensus sequences
+To design primers at the CDS-CDS boundaries, used intron sizes in "singlemRNAintrons_small" and CDS sizes within the mrna were generated:
+--`parse_gff_to_bed.pl` https://github.com/chodon/zingiberales/blob/master/2MusaCDSprocess/parse_gff_to_bed.pl
 
 ### 6. Primer Testing
 * a. DNA was extracted from silica material using CTAB (Doyle and Doyle, 1987).
