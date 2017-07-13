@@ -1,6 +1,6 @@
 This document outlines the bioinformatic pipeline to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al.(2017) followed by the primer design and primer testing protocol. When appropriate, the perl scripts are included in the corresponding directory. In other cases, command syntax for external software, a bash command file, or a description of a process is given. 
 
-## **1. Genome Data Preparation**
+### **1. Genome Data Preparation**
 
 * a. CDS fasta files and genome annotation files were downloaded  from [www.citrusgenomedb.org ](www.citrusgenomedb.org ) -accessed August 22, 2015.
 
@@ -52,7 +52,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 `perl selectSeqs.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 `mv InSelectedCitrusSeqs.fa SelectedCitrusSeqs.fa`
 
-## **2. Transcriptome Read Processing** 
+### **2. Transcriptome Read Processing** 
 * a. The phylogenetically closest transcriptome to the Paullinieae, Dimocarpus lognan, paired end reads were downloaded from [http://www.ncbi.nlm.nih.gov/](http://www.ncbi.nlm.nih.gov/) and split using the NCBI SRA Toolkit v.2.4.5-2.
 
 * b. Read names were fixed to run scrubreads.pl in the next step
@@ -67,7 +67,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 --`2-scrubReads.pl` https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl
 
-## **3. Align transcriptome Reads to Genome**
+### **3. Align transcriptome Reads to Genome**
 
 This script was used to align clean transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. 
 SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called (Sass et al., 2016). A second iteration aligned reads to the consensus sequences created from the first alignment using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment. 
@@ -77,7 +77,7 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 --`AlignFix.pl` 
 
-## 4. Filter Consensus Sequences
+### 4. Filter Consensus Sequences
 * a. Retain seqs after BLAST to remove paralogs and non nuclear genes
 
 -- `BlastToRemove_Paralogs`
@@ -104,20 +104,34 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 
 * v.  Genes with more than 20x average gene coverage were selected:
 
-`awk '$2>20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
+`awk '$2> 20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
 
 `awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes`
 
-`perl selectSeqs.pl -in PlastidGenesRemoved.fa -out PlastidGenesRemoved_20Xcov.fa  -idfile 20Xgenes`
+`perl selectSeqs.pl -in PlastidGenesRemoved.fa -out  LocalBlastRemoveNCBIRemove20XCov.fa  -idfile 20Xgenes`
 
-* c. Remove sequences with hits to RepeatMasker database. Settings were all set to default except Search engine: rmblast:
-[http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker)
+`mv In LocalBlastRemoveNCBIRemove20XCov.fa .fa  LocalBlastRemoveNCBIRemove20XCov.fa .fa`
+
+* c. All sequences were run through RepeatMasker using default settings except Search engine: rmblast:
+[http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker](http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker).  Compile a list of gene names with hits "RepeatMaskerGenestoRemove"
+
+`perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove20XCov.fa -out  LocalBlastRemoveNCBIRemove20XCovOldRM.fa  -idfile RepeatMaskerGenestoRemove`
+
+`mv NotLocalBlastRemoveNCBIRemove20XCovOldRM.fa LocalBlastRemoveNCBIRemove20XCovOldRM.fa`
+grep '>' LocalBlastRemoveNCBIRemove20XCovOldRM.fa | 
+
+* d. A gff3 genome annotation file was created for the final list of 46 sequences.
+grep '>' LocalBlastRemoveNCBIRemove20XCovOldRM.fa | sed 's/>/g/' >  LocalBlastRemoveNCBIRemove20XCovOldRM_Names 
 
 
-## 5. Primer Design
-* a.	To verify that primer design regions were conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads were mapped to the remaining consensus sequences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consisted of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s were excluded by use of the 'Excluded Region' option.
 
-## 6. Primer Testing
+
+### 5. Primer Design
+* a.	To verify that primer design regions were conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads were mapped to the remaining consensus sequences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. By use of the singlemRNAintrons_small_uniq file, Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consisted of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s were excluded by use of the 'Excluded Region' option.
+
+* a. Make a gff3 file of the file consensus sequences
+
+### 6. Primer Testing
 * a. DNA was extracted from silica material using CTAB (Doyle and Doyle, 1987).
 * b. PCR temperature gradients (62-43°C) with a representative species were conducted to determine the optimal annealing temperature for each primer pair. PCR conditions: Phire hot start II DNA polymerase (Thermo Fisher Scientific, Pittsburgh, Pennsylvania); 5 minute initial denaturing step at 98°C, loci specific cycles of 5 seconds at 98°C, 5 seconds at loci-specific annealing temperature, and 20 seconds at 72°C and a final 1 minute 72 extension.
 * c. Optimal PCR conditions were applied to all samples for each primer pair.
@@ -125,7 +139,8 @@ SNPs are called again to generate a set of final consensus sequences- these serv
 * e. Reads were assembled and edited in Geneious v8.0.4 and aligned using MAFFT v7.271.
 * f. Pairwise identity was calculated in Geneious v8.0.4 and parsimony informative sites were calculated in PAUP* 4.0b10. 
 
-##7. Phylogenetic Analysis
+### 7. Phylogenetic Analysis
 * a. A concatenated alignment of all loci was used to generate phylogenetic hypotheses under maximum likelihood GTR sequence evolution model in RAxML-HPC on XSEDE 8.2.8 (https://www.phylo.org/portal2/home.action). Support was evaluated with 100 bootstrap replicates.
 * b. An ASTRAL- II analysis was run using statistically binned gene trees generated in RAxML using the GTRGAMMA model and 1000 bootstraps.
+
  --`ASTRAL-II`
