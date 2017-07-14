@@ -86,17 +86,18 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/BlastToRemove_nonnuclear)
 
 •	c. Removed genes with less than 20x average gene coverage
-  i. Create a list of consensus sequence names:
+
+          i. Create a list of consensus sequence names:
+
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
-ii. Create a coverage per position file from the .bam file produced by Alignfix.pl:
+         ii. Create a coverage per position file from the .bam file produced by "Alignfix.pl":
 
 `genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
 	iii. Create a coverage per position file for filtered consensus sequences:
 
-	`grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage >
-	LocalBlastRemoveNCBIRemove_PositionCoverage`
+	`grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
 	iv. Create an average gene coverage file:
 
@@ -105,13 +106,13 @@ ii. Create a coverage per position file from the .bam file produced by Alignfix.
 	
         v. Select genes with more than 20x average gene coverage: 
 
-`awk '$2> 20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
+`awk '$2> 20' CoverageFile_PerGene > CoverageFile_MoreThan20x
 
-`awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes`
+awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes
 
-`perl selectSeqs.pl -in PlastidGenesRemoved.fa –out LocalBlastRemoveNCBIRemove20XCov.fa -idfile 20Xgenes`
+perl selectSeqs.pl -in PlastidGenesRemoved.fa –out LocalBlastRemoveNCBIRemove20XCov.fa -idfile 20Xgenes
 
-`mv In LocalBlastRemoveNCBIRemove20XCov.fa .fa LocalBlastRemoveNCBIRemove20XCov.fa .fa`
+mv In LocalBlastRemoveNCBIRemove20XCov.fa .fa LocalBlastRemoveNCBIRemove20XCov.fa .fa`
 
 •	c. Run all sequences through RepeatMasker using default settings except Search engine: rmblast: http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker. Compile a list of gene names with hits "RepeatMaskerGenestoRemove" and remove them:
 
