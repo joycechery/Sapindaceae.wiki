@@ -1,5 +1,7 @@
-This document outlines the bioinformatic pipeline to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al. (2017) followed by the primer design and primer testing protocol. All scripts are included in the corresponding directory on https://github.com/joycechery/Sapindaceae or the link is provided in the text. In addition, command syntax for external software, a bash command file, or a description of a process is given.
-###1. Genome Data Preparation: The following commands and scripts select mRNAs from the genome CDS file that contain introns of a desired size. 
+This document outlines the bioinformatic pipeline to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al. (2017), followed by the primer design and primer testing protocols. All scripts are included in the corresponding directory on https://github.com/joycechery/Sapindaceae or the link is provided in the text. In addition, command syntax for external software, a bash command file, or a description of a process is given.
+
+### 1. Genome Data Preparation:
+_The following commands and scripts select mRNAs from the genome CDS file that contain introns of a desired size._ 
 * a. Download CDS fasta files and genome annotation files from [www.citrusgenomedb.org](www.citrusgenomedb.org) 
 * b. Select mrna names from the genome annotation file: 
 
@@ -9,7 +11,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 `perl get_intron_size.pl Csinensis_v1.0_gene.gff3 > intronsize`
 
-`--get_intron_size.pl (https://gist.github.com/baihezimu/4163862)`
+--`get_intron_size.pl (https://gist.github.com/baihezimu/4163862)`
 
 •	d. Associate mrna names with their intron sizes: 
 
@@ -29,7 +31,7 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 `awk '$4>500&&$4<1000' singlemRNAintrons >> singlemRNAintrons_small`
 
-`awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small`...
+`awk '$5>500&&$5<1100' singlemRNAintrons >> singlemRNAintrons_small`...for as many columns as necessary
 
 •	h. Sort through the list of mrnas with introns of 500-1100bps to generate a list of sequence names to align transcriptome reads to in the next steps: 
 
@@ -45,17 +47,18 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 •	k. Select sequences from the list of single isoform mrnas with introns between 500-1100bps:
 
-`--selectSeqs.pl` (http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html)
+--`selectSeqs.pl` (http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html)
 
 `perl selectSeqs.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
 `mv InSelectedCitrusSeqs.fa SelectedCitrusSeqs.fa`
 
-###2. Transcriptome Read Processing: The following commands and scripts cleans the transcriptome reads.
+### 2. Transcriptome Read Processing:
+_The following commands and scripts clean the transcriptome reads._
 
 •	a. Download the paired end reads of the phylogenetically closest transcriptome to the Paullinieae, Dimocarpus longan from http://www.ncbi.nlm.nih.gov/ and split using the NCBI SRA Toolkit v.2.4.5-2.
 
-•	b. Fix read names to run 2-scrubReads.pl in the next step:
+•	b. Fix read names to run `2-scrubReads.pl` in the next step:
 
 `sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_1.fastq | sed'/^@A807H/ s/length=90/\/1/g' | sed '/^+SRR412534/ s/.*/\+/' > JCSR_R1.fq`
 
@@ -65,17 +68,20 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 •	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. The E.coli genome is used here as a negative filter.
 
 --`scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
+Required files: (download NC_012947.1 Escherichia coli from GenBank and use adapters.fa, library.txt found https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
 
 --`2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
 
-3. Align transcriptome Reads to Genome: This script was used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates were additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs were called using SAMtools v0.1.19. and new consensus were generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment. SNPs were called again to generate a set of final consensus sequences- these serve as puesdo-references from which primers were designed.
+### 3. Align transcriptome Reads to Genome: 
+_This script is used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs are called using SAMtools v0.1.19. and new consensus are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences- these serve as puesdo-references from which primers are designed._
 
 --`AlignFix.sh`
 (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.sh)
 
 --`AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
 
-4. Filter Consensus Sequences: The following commands and scripts filters the puedoreferences to 1) retain only sequences that BLAST to self, 2) have 20x average gene coverage and 3) removes seqs with hits to Repeat Masker. 
+### 4. Filter Consensus Sequences: 
+_The following commands and scripts filters the puedoreferences to 1) retain only sequences that BLAST to self, 2) have 20x average gene coverage and 3) removes seqs with hits to Repeat Masker._
 
 •	a. Retain only sequences that exclusively BLAST to self: 
 
@@ -87,26 +93,24 @@ This document outlines the bioinformatic pipeline to isolate single copy nuclear
 
 •	c. Removed genes with less than 20x average gene coverage
 
-          i. Create a list of consensus sequence names:
+i. Create a list of consensus sequence names:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
-         ii. Create a coverage per position file from the .bam file produced by "Alignfix.pl":
+ii. Create a coverage per position file from the .bam file produced by "Alignfix.pl":
+`module load bedtools/2.22.1`
+`bedtools genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
-`genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
+iii. Create a coverage per position file for filtered consensus sequences:
+`grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
-	iii. Create a coverage per position file for filtered consensus sequences:
-
-	`grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
-
-	iv. Create an average gene coverage file:
-
-	--`AverageGeneCoverage.pl`
+iv. Create an average gene coverage file:
+--`AverageGeneCoverage.pl`
 (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/AverageGenezoverage.pl)
 	
-        v. Select genes with more than 20x average gene coverage: 
+v. Select genes with more than 20x average gene coverage: 
 
-`awk '$2> 20' CoverageFile_PerGene > CoverageFile_MoreThan20x
+`awk '$2> 20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
 
 awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes
 
@@ -120,13 +124,17 @@ mv In LocalBlastRemoveNCBIRemove20XCov.fa .fa LocalBlastRemoveNCBIRemove20XCov.f
 
 `mv NotLocalBlastRemoveNCBIRemove20XCovOldRM.fa LocalBlastRemoveNCBIRemove20XCovOldRM.fagrep '>' LocalBlastRemoveNCBIRemove20XCovOldRM.fa`
 
-5. Primer Design: To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filter pseudoreferences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. This second alignment is optional and if users choose to do so, its recommended to clean the transcriptome reads prior to mapping. Design primers using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consist of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s are excluded by use of the 'Excluded Region' option.
+### 5. Primer Design:
+
+_To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filter pseudoreferences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. This second alignment is optional and if users choose to do so, its recommended to clean the transcriptome reads prior to mapping. Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consist of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s are excluded by use of the 'Excluded Region' option._
+
 To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintrons_small" were used and CDS sizes within the mrna were generated:
 
 --`parse_gff_to_bed.pl`
 (https://github.com/chodon/zingiberales/blob/master/2MusaCDSprocess/parse_gff_to_bed.pl)
 
-6. Primer Testing: 
+### 6. Primer Testing: 
+
 •	a. Extract DNA from silica material using CTAB (Doyle and Doyle, 1987). 
 
 •	b. Conduct PCR temperature gradients (62-43°C) with a representative species to determine the optimal annealing temperature for each primer pair. PCR conditions: Phire hot start II DNA polymerase (Thermo Fisher Scientific, Pittsburgh, Pennsylvania); 5 minute initial denaturing step at 98°C, loci specific cycles of 5 seconds at 98°C, 5 seconds at loci-specific annealing temperature, and 20 seconds at 72°C and a final 1 minute 72 extension.
@@ -139,7 +147,7 @@ To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintron
 
 •	f. Calculate pairwise identity in Geneious v8.0.4 and calculate parsimony informative sites in PAUP* 4.0b10.
 
-7. Phylogenetic Analysis
+### 7. Phylogenetic Analysis
 
 •	a. A concatenated alignment of all loci was used to generate phylogenetic hypotheses under maximum likelihood GTR sequence evolution model in RAxML-HPC on XSEDE 8.2.8 (https://www.phylo.org/portal2/home.action). Support was evaluated with 100 bootstrap replicates.
 
