@@ -65,23 +65,23 @@ _The following commands and scripts clean the transcriptome reads._
 `sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_2.fastq |sed'/^@A807H/ s/length=90/\/2/g' | sed '/^+SRR412534/ 
  s/.*/\+/' > JCSR_R2.fq`
 
-•	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. The E.coli genome is used here as a negative filter.
+•	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. 
 
 --`scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
-Required files: (download NC_012947.1 Escherichia coli from GenBank and use adapters.fa, library.txt found https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
+Required files: (download NC_012947.1 Escherichia coli from GenBank as a negative filter and use adapters.fa, library.txt found at https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
 
 --`2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
 
 ### 3. Align transcriptome Reads to Genome: 
-_This script is used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs are called using SAMtools v0.1.19. and new consensus are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences- these serve as puesdo-references from which primers are designed._
+_This script is used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs are called using SAMtools v0.1.19. and new consensus are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences- these serve as pseudoreferences from which primers are designed._
 
 --`AlignFix.sh`
 (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.sh)
 
 --`AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
 
-### 4. Filter Consensus Sequences: 
-_The following commands and scripts filters the puedoreferences to 1) retain only sequences that BLAST to self, 2) have 20x average gene coverage and 3) removes seqs with hits to Repeat Masker._
+### 4. Filter Pseudoreference Sequences: 
+_The following commands and scripts filters the puedoreferences to 1) retain only sequences that BLAST to self, 2) have at least 20x average gene coverage and 3) removes seqs with hits to Repeat Masker._
 
 •	a. Retain only sequences that exclusively BLAST to self: 
 
@@ -93,7 +93,7 @@ _The following commands and scripts filters the puedoreferences to 1) retain onl
 
 •	c. Removed genes with less than 20x average gene coverage
 
-i. Create a list of consensus sequence names:
+i. Create a list of puedoreferences names:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
@@ -101,12 +101,12 @@ ii. Create a coverage per position file from the .bam file produced by "Alignfix
 `module load bedtools/2.22.1`
 `bedtools genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
-iii. Create a coverage per position file for filtered consensus sequences:
+iii. Create a coverage per position file for filtered pseudoreference sequences:
 `grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
 iv. Create an average gene coverage file:
 --`AverageGeneCoverage.pl`
-(https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/AverageGenezoverage.pl)
+(https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/AverageGeneCoverage.pl)
 	
 v. Select genes with more than 20x average gene coverage: 
 
@@ -114,21 +114,21 @@ v. Select genes with more than 20x average gene coverage:
 
 awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes
 
-perl selectSeqs.pl -in PlastidGenesRemoved.fa –out LocalBlastRemoveNCBIRemove20XCov.fa -idfile 20Xgenes
+perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove.fa –out LocalBlastRemoveNCBIRemove20XCov.fa -idfile 20Xgenes
 
-mv In LocalBlastRemoveNCBIRemove20XCov.fa .fa LocalBlastRemoveNCBIRemove20XCov.fa .fa`
+mv InLocalBlastRemoveNCBIRemove20XCov.fa LocalBlastRemoveNCBIRemove20XCov.fa`
 
 •	c. Run all sequences through RepeatMasker using default settings except Search engine: rmblast: http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker. Compile a list of gene names with hits "RepeatMaskerGenestoRemove" and remove them:
 
 `perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove20XCov.fa -out LocalBlastRemoveNCBIRemove20XCovOldRM.fa -idfile RepeatMaskerGenestoRemove`
 
-`mv NotLocalBlastRemoveNCBIRemove20XCovOldRM.fa LocalBlastRemoveNCBIRemove20XCovOldRM.fagrep '>' LocalBlastRemoveNCBIRemove20XCovOldRM.fa`
+`mv NotLocalBlastRemoveNCBIRemove20XCovRM.fa LocalBlastRemoveNCBIRemove20XCovRM.fagrep '>' LocalBlastRemoveNCBIRemove20XCovRM.fa`
 
 ### 5. Primer Design:
 
-_To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filter pseudoreferences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. This second alignment is optional and if users choose to do so, its recommended to clean the transcriptome reads prior to mapping. Primers were designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consist of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s are excluded by use of the 'Excluded Region' option._
+_To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filtered pseudoreferences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. This second alignment is optional and if users choose to do so, it is recommended to clean the transcriptome reads prior to mapping. Primers are designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consist of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s are excluded by use of the 'Excluded Region' option._
 
-To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintrons_small" were used and CDS sizes within the mrna were generated:
+To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintrons_small" were used and CDS sizes within each mrna are extracted:
 
 --`parse_gff_to_bed.pl`
 (https://github.com/chodon/zingiberales/blob/master/2MusaCDSprocess/parse_gff_to_bed.pl)
