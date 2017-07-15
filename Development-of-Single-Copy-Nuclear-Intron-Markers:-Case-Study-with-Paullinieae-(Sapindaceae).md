@@ -88,6 +88,7 @@ _The following commands and scripts filters the puedoreferences to 1) retain onl
 -- `BlastToRemove_Paralogs` (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/BlastToRemove_Paralogs)
 
 •	b. Remove sequences that have BLAST hits to ribosomal, plastid, chloroplast, mitochondrial or transposons:
+
 -- `BlastToRemove_nonnuclear`
 (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/BlastToRemove_nonnuclear)
 
@@ -98,13 +99,16 @@ i. Create a list of puedoreferences names:
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
 ii. Create a coverage per position file from the .bam file produced by "Alignfix.pl":
+
 `module load bedtools/2.22.1`
+
 `bedtools genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
 iii. Create a coverage per position file for filtered pseudoreference sequences:
 `grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
 iv. Create an average gene coverage file:
+
 --`AverageGeneCoverage.pl`
 (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/AverageGeneCoverage.pl)
 	
