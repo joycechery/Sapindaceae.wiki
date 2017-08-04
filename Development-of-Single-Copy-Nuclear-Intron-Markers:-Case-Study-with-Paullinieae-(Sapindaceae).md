@@ -75,7 +75,7 @@ Required files: (download NC_012947.1 Escherichia coli from GenBank as a negativ
 --`2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
 
 ### 3. Align transcriptome Reads to Genome: 
-_This script is used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs are called using SAMtools v0.1.19. and new consensus are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences- these serve as pseudoreferences from which primers are designed._
+_This script is used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs are called using SAMtools v0.1.19 and new consensus are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences- these serve as pseudoreferences from which primers are designed._
 
 --`AlignFix.sh`
 (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.sh)
@@ -118,17 +118,18 @@ v. Select genes with more than 20x average gene coverage:
 
 `awk '$2> 20' CoverageFile_PerGene > CoverageFile_MoreThan20x`
 
-awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes
+`awk '{print $1}' CoverageFile_MoreThan20x > 20Xgenes`
 
-perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove.fa –out LocalBlastRemoveNCBIRemove20XCov.fa -idfile 20Xgenes
+`perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove.fa –out LocalBlastRemoveNCBIRemove20XCov.fa -idfile 20Xgenes`
 
-mv InLocalBlastRemoveNCBIRemove20XCov.fa LocalBlastRemoveNCBIRemove20XCov.fa`
+`mv InLocalBlastRemoveNCBIRemove20XCov.fa LocalBlastRemoveNCBIRemove20XCov.fa`
 
 •	c. Run all sequences through RepeatMasker using default settings except Search engine: rmblast: http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker. Compile a list of gene names with hits "RepeatMaskerGenestoRemove" and remove them:
 
-`perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove20XCov.fa -out LocalBlastRemoveNCBIRemove20XCovOldRM.fa -idfile RepeatMaskerGenestoRemove`
+`perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove20XCov.fa -out LocalBlastRemoveNCBIRemove20XCovRM.fa -idfile RepeatMaskerGenestoRemove`
 
-`mv NotLocalBlastRemoveNCBIRemove20XCovRM.fa LocalBlastRemoveNCBIRemove20XCovRM.fagrep '>' LocalBlastRemoveNCBIRemove20XCovRM.fa`
+`mv NotLocalBlastRemoveNCBIRemove20XCovRM.fa LocalBlastRemoveNCBIRemove20XCovRM.fa`
+
 
 ### 5. Primer Design:
 
@@ -149,7 +150,7 @@ To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintron
 
 •	d. Only Sequence PCR products that yield a single band across all samples. Sequencing was done on a Biosystems 3730x DNA analyzer.
 
-•	e. Assemble and edit Sanger reads and align using MAFFT v7.271 in Geneious v8.0.4.
+•	e. Assemble, edit and align Sanger reads using MAFFT v7.271 in Geneious v8.0.4.
 
 •	f. Calculate pairwise identity in Geneious v8.0.4 and calculate parsimony informative sites in PAUP* 4.0b10.
 
