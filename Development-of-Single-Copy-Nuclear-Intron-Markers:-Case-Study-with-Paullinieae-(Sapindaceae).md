@@ -66,9 +66,11 @@ _The following commands and scripts clean the transcriptome reads._
  s/.*/\+/' > JCSR_R2.fq`
 
 •	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. 
+Required files: (download NC_012947.1 Escherichia coli from GenBank as a negative filter and use adapters.fa, library.txt found at https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
 
 --`scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
-Required files: (download NC_012947.1 Escherichia coli from GenBank as a negative filter and use adapters.fa, library.txt found at https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
+
+
 
 --`2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
 
@@ -81,7 +83,7 @@ _This script is used to align cleaned transctiptome reads to the selected Citrus
 --`AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
 
 ### 4. Filter Pseudoreference Sequences: 
-_The following commands and scripts filters the puedoreferences to 1) retain only sequences that BLAST to self, 2) have at least 20x average gene coverage and 3) removes seqs with hits to Repeat Masker._
+_The following commands and scripts filters the pseudoreferences to 1) retain only sequences that BLAST to self, 2) have at least 20x average gene coverage and 3) removes seqs with hits to Repeat Masker._
 
 •	a. Retain only sequences that exclusively BLAST to self: 
 
@@ -94,7 +96,7 @@ _The following commands and scripts filters the puedoreferences to 1) retain onl
 
 •	c. Removed genes with less than 20x average gene coverage
 
-i. Create a list of puedoreferences names:
+i. Create a list of pseudoreferences names:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
