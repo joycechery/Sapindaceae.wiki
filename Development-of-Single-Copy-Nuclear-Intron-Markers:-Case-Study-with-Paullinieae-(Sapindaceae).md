@@ -1,7 +1,7 @@
-This document outlines the bioinformatic pipeline to isolate single copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads as described in Chery et al. (2017), followed by the primer design and primer testing protocols. All scripts are included in the corresponding directory on https://github.com/joycechery/Sapindaceae or the link is provided in the text. In addition, command syntax for external software, a bash command file, or a description of a process is given.
+Description of the bioinformatic pipeline used to isolate single-copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads, followed by the primer design and primer testing protocols. All scripts are included in the corresponding directory on https://github.com/joycechery/Sapindaceae or the link is provided in the text below. In addition, command syntax for external software, a bash command file, and a description of a process are given.
 
 ### 1. Genome Data Preparation:
-_The following commands and scripts select mRNAs from the genome CDS file that contain introns of a desired size._ 
+_The following commands and scripts select mRNAs that contain introns of a desired size from the genome coding sequence (CDS) file._ 
 * a. Download CDS fasta files and genome annotation files from [www.citrusgenomedb.org](www.citrusgenomedb.org) 
 * b. Select mrna names from the genome annotation file: 
 
@@ -133,7 +133,9 @@ v. Select genes with more than 20x average gene coverage:
 
 ### 5. Primer Design:
 
-_To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filtered pseudoreferences using the Map to Reference tool in Geneious v8.0.4 low sensitivity and 2 iterations. This second alignment is optional and if users choose to do so, it is recommended to clean the transcriptome reads prior to mapping. Primers are designed using Primer3 v.0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/) at conserved CDS-CDS boundaries to target introns. The input sequence consist of at least 30 nucleotides from the first CDS followed by 100 ‘X'’s (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The X’s are excluded by use of the 'Excluded Region' option._
+_To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filtered
+pseudoreferences using the Map to Reference tool in Geneious version 8.0.4 (low sensitivity and two iterations) (Biomatters Ltd., Auckland, New Zealand). This second alignment is optional, and if users choose to do so, it is recommended to clean the transcriptome reads prior to mapping. Primers are designed using Primer3 version 0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/; Koressaar and Remm, 2007; Untergasser et al., 2012)) at conserved CDS–CDS boundaries to target introns. The input
+sequences consist of at least 30 nucleotides from the first CDS followed by 100 Xs (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The Xs are excluded by use of the “Excluded Region” option._
 
 To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintrons_small" were used and CDS sizes within each mrna are extracted:
 
@@ -150,7 +152,7 @@ To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintron
 
 •	d. Only Sequence PCR products that yield a single band across all samples. Sequencing was done on a Biosystems 3730x DNA analyzer.
 
-•	e. Assemble, edit and align Sanger reads using MAFFT v7.271 in Geneious v8.0.4.
+•	e. Assemble and edit Sanger reads in Geneious v8.0.4 and align reads using MAFFT v7.271
 
 •	f. Calculate pairwise identity in Geneious v8.0.4 and calculate parsimony informative sites in PAUP* 4.0b10.
 
