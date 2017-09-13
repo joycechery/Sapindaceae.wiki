@@ -152,7 +152,7 @@ To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintron
 
 •	d. Only Sequence PCR products that yield a single band across all samples. Sequencing was done on a Biosystems 3730x DNA analyzer.
 
-•	e. Assemble and edit Sanger reads in Geneious v8.0.4 and align reads using MAFFT v7.271
+•	e. Assemble and edit Sanger reads in Geneious v8.0.4 and align using MAFFT v7.271
 
 •	f. Calculate pairwise identity in Geneious v8.0.4 and calculate parsimony informative sites in PAUP* 4.0b10.
 
