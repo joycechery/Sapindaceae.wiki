@@ -11,7 +11,7 @@ _The following commands and scripts select mRNAs that contain introns of a desir
 
 `perl get_intron_size.pl Csinensis_v1.0_gene.gff3 > intronsize`
 
-`-get_intron_size.pl` (https://gist.github.com/baihezimu/4163862)
+-`get_intron_size.pl` (https://gist.github.com/baihezimu/4163862)
 
 •	d. Associate mRNA names with their intron sizes:
 
@@ -47,7 +47,7 @@ _The following commands and scripts select mRNAs that contain introns of a desir
 
 •	k. Select sequences from the list of single isoform mRNAs with introns between 500-1100bps:
 
-`-selectSeqs.pl` (http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html)
+-`selectSeqs.pl` (http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html)
 
 `perl selectSeqs.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
@@ -67,31 +67,31 @@ _The following commands and scripts clean the transcriptome reads._
 
 •	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using the protocol in Singhal (2013). This script removes PCR duplicates by removing all reads with identical sequences. Download NC_012947.1 Escherichia coli from GenBank as a negative filter. Required files:
 
-`–adapters.fa` and `library.txt` (https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
+-`adapters.fa` and `library.txt` (https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
 
-`–scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
+-`scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
 
-`–2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
+-`2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
 
 ### 3. Align transcriptome reads to genome:
 _This script is used to align cleaned transcriptome reads to the selected _Citrus sinensis_ mRNAs (single isoform mRNAs with introns of 500–1100 bp) using NovoAlign version 3.01 (Novocraft Technologies, Petaling Jaya, Selangor, Malaysia; http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard (Picard, Broad Institute, Cambridge, Massachusetts, USA; http://broadinstitute.github.io/picard/). Single-nucleotide polymorphisms (SNPs) are called using SAMtools version 0.1.19 (Li et al., 2009), and new consensuses are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign -t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences; these serve as a
 pseudoreference from which primers are designed._
 
-`-AlignFix.sh`
+-`AlignFix.sh`
 (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.sh)
 
-`-AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
+-`AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
 
 ### 4. Filter Pseudoreference Sequences: 
 _The following commands and scripts filter the pseudoreferences to (1) retain only sequences that BLAST to self, (2) have at least 20× average gene coverage, and (3) remove sequences with hits to RepeatMasker._
 
 •	a. Retain only sequences that exclusively BLAST to self: 
 
--- `BlastToRemove_Paralogs` (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/BlastToRemove_Paralogs)
+-`BlastToRemove_Paralogs` (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/BlastToRemove_Paralogs)
 
 •	b. Remove sequences that have BLAST hits to ribosomal, plastid, chloroplast, mitochondrial or transposons:
 
--- `BlastToRemove_nonnuclear`
+-`BlastToRemove_nonnuclear`
 (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/BlastToRemove_nonnuclear)
 
 •	c. Removed genes with less than 20x average gene coverage
@@ -139,7 +139,7 @@ _To verify that primer design regions are conserved across the desired phylogene
 
 To design primers at the CDS–CDS boundaries, intron sizes from “singlemRNAintrons_small” were used and CDS sizes within each mRNA are extracted:
 
---`parse_gff_to_bed.pl`
+-`parse_gff_to_bed.pl`
 (https://github.com/chodon/zingiberales/blob/master/2MusaCDSprocess/parse_gff_to_bed.pl)
 
 ### 6. Primer Testing: 
@@ -162,6 +162,6 @@ To design primers at the CDS–CDS boundaries, intron sizes from “singlemRNAin
 
 •	b. An ASTRAL- II analysis was run using statistically binned gene trees generated in RAxML using the GTRGAMMA model and 1000 bootstraps.
 
---`ASTRAL-II-Commands`
+-`ASTRAL-II-Commands`
 (https://github.com/joycechery/Sapindaceae/blob/master/ASTRAL-II/ASTRAL-II-Commands)
 
