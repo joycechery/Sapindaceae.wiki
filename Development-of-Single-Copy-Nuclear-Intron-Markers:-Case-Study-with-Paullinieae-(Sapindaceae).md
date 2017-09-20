@@ -1,4 +1,4 @@
-Description of the bioinformatic pipeline used to isolate single-copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads, followed by the primer design and primer testing protocols. All scripts are included in the corresponding directory on https://github.com/joycechery/Sapindaceae or the link is provided in the text below. In addition, command syntax for external software, a bash command file, and a description of a process are given.
+Description of the bioinformatic pipeline used to isolate single-copy nuclear introns of a desired size by use of a genome and two sets of transcriptome reads (Chery et al., 2017), followed by the primer design and primer testing protocols. All scripts are included in the corresponding directory on https://github.com/joycechery/Sapindaceae or the link is provided in the appendix text. In addition, command syntax for external software, a bash command file, and a description of a process are given.
 
 ### 1. Genome Data Preparation:
 _The following commands and scripts select mRNAs that contain introns of a desired size from the genome coding sequence (CDS) file._ 
@@ -11,9 +11,9 @@ _The following commands and scripts select mRNAs that contain introns of a desir
 
 `perl get_intron_size.pl Csinensis_v1.0_gene.gff3 > intronsize`
 
---`get_intron_size.pl (https://gist.github.com/baihezimu/4163862)`
+`-get_intron_size.pl` (https://gist.github.com/baihezimu/4163862)
 
-•	d. Associate mrna names with their intron sizes: 
+•	d. Associate mRNA names with their intron sizes:
 
 `paste mrnaNames intronsize > mrnaIntronSize`
 
@@ -41,13 +41,13 @@ _The following commands and scripts select mRNAs that contain introns of a desir
 
 `perl -MBio::SeqIO -e 'my $seqin = Bio::SeqIO->new(-fh => \*STDIN, -format => 'fasta'); while (my $seq = $seqin->next_seq) { print ">",$seq->id,"\n",$seq->seq,"\n"; }' < Csinensis_v1.0_cds.fa > Csinensis_v1.0_cds_seqs.fa`
 
-•	j. Alter mrna names for ease of processing downstream: 
+•	j. Alter mRNA names for ease of processing downstream: 
 
 `awk '{FS ="|"}{print $1}' Csinensis_v1.0_cds_seqs.fa > Csinensis_v1.0_cds_orangeNames.fa`
 
-•	k. Select sequences from the list of single isoform mrnas with introns between 500-1100bps:
+•	k. Select sequences from the list of single isoform mRNAs with introns between 500-1100bps:
 
---`selectSeqs.pl` (http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html)
+`-selectSeqs.pl` (http://raven.iab.alaska.edu/~ntakebay/teaching/programming/perl-scripts/perl-scripts.html)
 
 `perl selectSeqs.pl -in Csinensis_v1.0_cds_orangeNames.fa -out SelectedCitrusSeqs.fa -idfile singlemRNAintrons_small_uniq`
 
@@ -56,7 +56,7 @@ _The following commands and scripts select mRNAs that contain introns of a desir
 ### 2. Transcriptome Read Processing:
 _The following commands and scripts clean the transcriptome reads._
 
-•	a. Download the paired end reads of the phylogenetically closest transcriptome to the Paullinieae, Dimocarpus longan from http://www.ncbi.nlm.nih.gov/ and split using the NCBI SRA Toolkit v.2.4.5-2.
+•	a. Download the paired end reads of the phylogenetically closest transcriptome to the Paullinieae, _Dimocarpus longan_ from http://www.ncbi.nlm.nih.gov/ and split using the NCBI SRA Toolkit v.2.4.5-2.
 
 •	b. Fix read names to run `2-scrubReads.pl` in the next step:
 
@@ -65,25 +65,25 @@ _The following commands and scripts clean the transcriptome reads._
 `sed '/^@SRR412534/ s/SRR412534.[0-9]* //' SRR412534_2.fastq |sed'/^@A807H/ s/length=90/\/2/g' | sed '/^+SRR412534/ 
  s/.*/\+/' > JCSR_R2.fq`
 
-•	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using protocol in (Singhal, 2013). This script removes PCR duplicates by removing all reads with identical sequences. 
-Required files: (download NC_012947.1 Escherichia coli from GenBank as a negative filter and use adapters.fa, library.txt found at https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
+•	c. Clean all reads to remove adapters, low-complexity sequences, contamination, and PCR duplicates using the protocol in Singhal (2013). This script removes PCR duplicates by removing all reads with identical sequences. Download NC_012947.1 Escherichia coli from GenBank as a negative filter. Required files:
 
---`scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
+`–adapters.fa` and `library.txt` (https://github.com/joycechery/Sapindaceae/tree/master/TranscriptomeProcessing)
 
+`–scrubReads.sh` (https://github.com/joycechery/Sapindaceae/blob/master/TranscriptomeProcessing/scrubReads.sh)
 
+`–2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
 
---`2-scrubReads.pl` (https://github.com/MVZSEQ/SCPP/blob/master/2-scrubReads.pl)
+### 3. Align transcriptome reads to genome:
+_This script is used to align cleaned transcriptome reads to the selected _Citrus sinensis_ mRNAs (single isoform mRNAs with introns of 500–1100 bp) using NovoAlign version 3.01 (Novocraft Technologies, Petaling Jaya, Selangor, Malaysia; http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard (Picard, Broad Institute, Cambridge, Massachusetts, USA; http://broadinstitute.github.io/picard/). Single-nucleotide polymorphisms (SNPs) are called using SAMtools version 0.1.19 (Li et al., 2009), and new consensuses are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign -t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences; these serve as a
+pseudoreference from which primers are designed._
 
-### 3. Align transcriptome Reads to Genome: 
-_This script is used to align cleaned transctiptome reads to the selected Citrus sinensis mrnas (single isoform mrnas with introns of 500-1100bps) using NovoAlign v3.01 (http://novocraft.com) with -t 480 to allow highly divergent sequences to map. PCR duplicates are additionally removed by identical mapping location using MarkDuplicates in Picard. SNPs are called using SAMtools v0.1.19 and new consensus are generated based on SNPs called. A second iteration aligned reads to the first alignment consensus sequences using NovoAlign –t 90. The rate of multiple mapping is 0.5% in the first alignment and 0.2% in the second alignment with these data. SNPs are called again to generate a set of final consensus sequences- these serve as pseudoreferences from which primers are designed._
-
---`AlignFix.sh`
+`-AlignFix.sh`
 (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.sh)
 
---`AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
+`-AlignFix.pl` (https://github.com/joycechery/Sapindaceae/blob/master/AlignReadstoCDS/AlignFix.pl)
 
 ### 4. Filter Pseudoreference Sequences: 
-_The following commands and scripts filters the pseudoreferences to 1) retain only sequences that BLAST to self, 2) have at least 20x average gene coverage and 3) removes seqs with hits to Repeat Masker._
+_The following commands and scripts filter the pseudoreferences to (1) retain only sequences that BLAST to self, (2) have at least 20× average gene coverage, and (3) remove sequences with hits to RepeatMasker._
 
 •	a. Retain only sequences that exclusively BLAST to self: 
 
@@ -100,18 +100,19 @@ i. Create a list of pseudoreferences names:
 
 `grep '>' LocalBlastRemoveNCBIRemove.fa | sed 's/>//' > LocalBlastRemoveNCBIRemove_Names`
 
-ii. Create a coverage per position file from the .bam file produced by "Alignfix.pl":
+ii. Create a coverage-per-position file from the .bam file produced by “Alignfix.pl”:
 
 `module load bedtools/2.22.1`
 
 `bedtools genomecov -ibam JCSR.new2.bam -d -split > JCSR.positioncoverage`
 
-iii. Create a coverage per position file for filtered pseudoreference sequences:
+iii. Create a coverage-per-position file for filtered pseudoreference sequences:
+
 `grep -f LocalBlastRemoveNCBIRemove_Names JCSR.positioncoverage > LocalBlastRemoveNCBIRemove_PositionCoverage`
 
 iv. Create an average gene coverage file:
 
---`AverageGeneCoverage.pl`
+-`AverageGeneCoverage.pl`
 (https://github.com/joycechery/Sapindaceae/blob/master/FilterSequences/AverageGeneCoverage.pl)
 	
 v. Select genes with more than 20x average gene coverage: 
@@ -124,7 +125,8 @@ v. Select genes with more than 20x average gene coverage:
 
 `mv InLocalBlastRemoveNCBIRemove20XCov.fa LocalBlastRemoveNCBIRemove20XCov.fa`
 
-•	c. Run all sequences through RepeatMasker using default settings except Search engine: rmblast: http://www.repeatmasker.org/cgi-bin/WEBRepeatMasker. Compile a list of gene names with hits "RepeatMaskerGenestoRemove" and remove them:
+•	d. Run all sequences through RepeatMasker using default settings except search engine (rmblast available at: http://www.repeatmasker.org/cgi-bin/
+WEBRepeatMasker). Compile a list of gene names with hits “RepeatMaskerGenestoRemove” and remove them:
 
 `perl selectSeqs.pl -in LocalBlastRemoveNCBIRemove20XCov.fa -out LocalBlastRemoveNCBIRemove20XCovRM.fa -idfile RepeatMaskerGenestoRemove`
 
@@ -133,11 +135,9 @@ v. Select genes with more than 20x average gene coverage:
 
 ### 5. Primer Design:
 
-_To verify that primer design regions are conserved across the desired phylogenetic breadth, Litchi chinensis transcriptome reads are mapped to the filtered
-pseudoreferences using the Map to Reference tool in Geneious version 8.0.4 (low sensitivity and two iterations) (Biomatters Ltd., Auckland, New Zealand). This second alignment is optional, and if users choose to do so, it is recommended to clean the transcriptome reads prior to mapping. Primers are designed using Primer3 version 0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/; Koressaar and Remm, 2007; Untergasser et al., 2012)) at conserved CDS–CDS boundaries to target introns. The input
-sequences consist of at least 30 nucleotides from the first CDS followed by 100 Xs (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The Xs are excluded by use of the “Excluded Region” option._
+_To verify that primer design regions are conserved across the desired phylogenetic breadth, _Litchi chinensis_ transcriptome reads are mapped to the filtered pseudoreferences using the Map to Reference tool in Geneious version 8.0.4 (low sensitivity and two iterations) (Biomatters Ltd., Auckland, New Zealand). This second alignment is optional, and if users choose to do so, it is recommended to clean the transcriptome reads prior to mapping. Primers are designed using Primer3 version 0.4.0 (http://bioinfo.ut.ee/primer3-0.4.0/; Koressaar and Remm, 2007; Untergasser et al., 2012) at conserved CDS–CDS boundaries to target introns. The input sequences consist of at least 30 nucleotides from the first CDS followed by 100 Xs (representing the unknown intron sequence), followed by at least 30 nucleotides of the second CDS. The Xs are excluded by use of the “Excluded Region” option._
 
-To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintrons_small" were used and CDS sizes within each mrna are extracted:
+To design primers at the CDS–CDS boundaries, intron sizes from “singlemRNAintrons_small” were used and CDS sizes within each mRNA are extracted:
 
 --`parse_gff_to_bed.pl`
 (https://github.com/chodon/zingiberales/blob/master/2MusaCDSprocess/parse_gff_to_bed.pl)
@@ -152,9 +152,9 @@ To design primers at the CDS-CDS boundaries, intron sizes from "singlemRNAintron
 
 •	d. Only Sequence PCR products that yield a single band across all samples. Sequencing was done on a Biosystems 3730x DNA analyzer.
 
-•	e. Assemble and edit Sanger reads in Geneious v8.0.4 and align using MAFFT v7.271
+•	e. Assemble and edit Sanger reads in Geneious version 8.0.4 and align using MAFFT version 7.271.
 
-•	f. Calculate pairwise identity in Geneious v8.0.4 and calculate parsimony informative sites in PAUP* 4.0b10.
+•	f. Calculate pairwise identity in Geneious version 8.0.4 and calculate parsimony informative sites in PAUP* 4.0b10 (Swofford, 2002).
 
 ### 7. Phylogenetic Analysis
 
